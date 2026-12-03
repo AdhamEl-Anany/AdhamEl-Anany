@@ -1,4 +1,4 @@
-﻿# Hi there, I'm Adham Hany 👋 🚀
+﻿# Hi there, I'm Adham Hany 
 ### B.Sc. Computer Science Student (In Progress — Helwan National Univ.) | Full Stack Developer | Problem Solver
 
 <p align="center">
