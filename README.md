@@ -121,8 +121,11 @@ Classic AI search problem: a knight visits every square of an n×n board exactly
 ## GitHub Stats
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=AdhamEl-Anany&show_icons=true&theme=radial&hide_border=true&count_private=true" height="160" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=AdhamEl-Anany&layout=compact&theme=radial&hide_border=true" height="160" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=AdhamEl-Anany&theme=github_dark" height="180" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=AdhamEl-Anany&theme=github_dark" height="180" />
+</p>
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=AdhamEl-Anany&theme=github-dark-blue&hide_border=true" height="180" />
 </p>
 
 ---
