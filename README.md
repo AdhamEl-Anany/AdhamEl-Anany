@@ -1,5 +1,5 @@
 <h1 align="center">Adham Hany</h1>
-<h3 align="center">CS Student · AI / ML Engineer in the making · Full-Stack Developer · Educator</h3>
+<h3 align="center">Machine Learning & NLP Engineer (in training) · CS Student · Educator</h3>
 
 <p align="center">
   <a href="https://adham-hany-platform.vercel.app/en"><img src="https://img.shields.io/badge/Platform-adham--hany--platform-000000?style=for-the-badge&logo=vercel&logoColor=white" /></a>
@@ -11,39 +11,59 @@
 
 ## About me
 
-- B.Sc. Computer Science student at **Helwan National University**
-- Currently focused on **Machine Learning, Deep Learning, NLP and AI Agents**
-- Working with data end to end: cleaning, EDA, statistics, modeling and deployment
-- Full-stack background: I build the web apps and APIs that put models in front of users
-- I teach Computer Science **in Arabic** on my [learning platform](https://adham-hany-platform.vercel.app/ar) and [YouTube](https://www.youtube.com/@adhamhanyofficial): 280+ videos, 40+ courses and university lecture series, with PDF notes
-- Always learning, experimenting and sharing what I learn
+- **Focus:** Machine Learning, NLP with Transformers, and AI Agents. I care about measured results: every model I ship is compared against a baseline on a held-out test set.
+- **Data, end to end:** cleaning, EDA, statistics and hypothesis testing, feature engineering, modeling, and evaluation.
+- **Deployment:** my full-stack background (FastAPI, Docker, React) is how I put models in front of real users, with live demos.
+- **Teaching:** I explain Computer Science **in Arabic** on my [learning platform](https://adham-hany-platform.vercel.app/ar) and [YouTube](https://www.youtube.com/@adhamhanyofficial): 280+ videos and 40+ courses and university lecture series (ML, AI, data analysis, databases, algorithms), with PDF notes.
+- B.Sc. Computer Science student at **Helwan National University**.
 
 ---
 
-## AI / ML & Data Projects
+## Featured AI / ML Projects
 
-### [Sarcasm Detection in News Headlines](https://github.com/AdhamEl-Anany/Sarcasm-Detection) · [Live demo](https://adhamel-anany.github.io/Sarcasm-Detection/)
-Fine-tuned and benchmarked **6 Hugging Face transformers** (BERT, RoBERTa, DistilBERT, ALBERT, ELECTRA, DeBERTa-v3) against a TF-IDF + Logistic Regression baseline on 28.5k headlines.
-- Best model **RoBERTa-base: F1 0.934**, up from 0.772 for the baseline
-- Compared accuracy, model size and CPU latency; **INT8 quantization** cut ELECTRA's size by 53% for −0.25 F1
-- Served through a **FastAPI** backend (Docker) and a real-time web front end
+### 1. [Sarcasm Detection in News Headlines](https://github.com/AdhamEl-Anany/Sarcasm-Detection) · [Live demo](https://adhamel-anany.github.io/Sarcasm-Detection/)
+Binary text classification on 28.5k news headlines (The Onion vs HuffPost). Fine-tuned and benchmarked 6 transformers against a classical baseline, then served the models through an API and a real-time web app.
 
-`PyTorch` `Transformers` `scikit-learn` `FastAPI` `Docker`
+| Model | Test F1 | Size | CPU latency |
+|---|---|---|---|
+| TF-IDF + Logistic Regression (baseline) | 0.772 | 0.7 MB | 0.05 ms |
+| **RoBERTa-base** (best accuracy) | **0.934** | 503 MB | 20.7 ms |
+| **ALBERT-base-v2** (best size / accuracy trade-off) | 0.922 | 49 MB | 24.3 ms |
+| **ELECTRA-small + INT8** (fastest transformer on CPU) | 0.900 | 25 MB | 3.3 ms |
 
-### [Employee Turnover Analysis (IBM HR Attrition)](https://github.com/AdhamEl-Anany/Employee-Turnover-Analysis)
-End-to-end data analysis on 1,470 employees: data wrangling, EDA, feature engineering (satisfaction score, experience groups), feature selection, probability distributions, **hypothesis testing**, **PCA**, and an interactive attrition-risk dashboard.
+**Engineering decisions**
+- **Fair comparison:** every model gets the same stratified 80/10/10 split, the same training budget (lr 2e-5, 3 epochs, batch 32, seed 42), and the best epoch is chosen on validation F1. The test set is used only once.
+- **Kept stopwords for transformers:** words like *not*, *why* and *just* often carry the sarcasm. Stopwords are removed only for the TF-IDF baseline.
+- **Measured size and latency, not just F1:** BERT, DeBERTa, DistilBERT and ALBERT all land within 0.5 F1 points (run-to-run noise), so size and speed decide. ALBERT matches them at 10x smaller than RoBERTa.
+- **Dynamic INT8 quantization** on ELECTRA-small halved the model size (-53%) for only -0.25 F1.
 
-`pandas` `NumPy` `SciPy` `Matplotlib` `Seaborn` `scikit-learn`
+`PyTorch` `Hugging Face Transformers` `scikit-learn` `FastAPI` `Docker`
 
-### [Invisibility Cloak](https://github.com/AdhamEl-Anany/Invisiblility-Cloak-Project)
-Real-time **computer vision** effect with OpenCV: color-based masking (red / blue / green cloak) and background replacement from a live camera feed.
+### 2. [Employee Turnover Analysis](https://github.com/AdhamEl-Anany/Employee-Turnover-Analysis) · [Open in Colab](https://colab.research.google.com/github/AdhamEl-Anany/Employee-Turnover-Analysis/blob/main/notebooks/Employee_Turnover_Analysis.ipynb)
+Team project on the IBM HR Attrition dataset (1,470 employees, 16.1% left): find what makes employees leave and turn it into recommendations and an attrition-risk tool.
 
-### [Knight's Tour Solver](https://github.com/AdhamEl-Anany/Knight-s-tour)
-Classic AI search problem: a knight visits every square of an n×n board exactly once, solved with backtracking search and a **Genetic Algorithm** for larger boards.
+**Results**
+- **Overtime is the strongest driver:** 30.5% of overtime workers leave vs 10.4% (Chi-square p ≈ 8e-21). Overtime **and** low salary together: about 58%.
+- **Leavers earn less:** confirmed with a t-test on log income (p ≈ 1.7e-14), after Shapiro-Wilk and Levene checks to choose the right test.
+- **Attrition model:** feature selection reduced 41 features to 11 with test **ROC-AUC 0.81**. PCA with 9 components kept 90% of the variance and reached **ROC-AUC 0.823**.
+- **K-Means on the PCA space** found 4 employee profiles, from Sales Representatives (41% attrition) to senior high earners (10%).
+
+**Engineering decisions**
+- Log-transformed skewed salary and tenure before t-tests and PCA, and standardized features so PCA is not dominated by salary.
+- Compared filter, wrapper (RFE, forward selection) and regularization (Lasso, Ridge, Elastic Net) methods, then checked the final 11 features once on a test set the selection never saw.
+- Reported the low silhouette score (0.17) honestly: the clusters are read as overlapping profiles, not hard groups. Correlations are reported as associations, not causes.
+
+`pandas` `SciPy` `scikit-learn` `Seaborn` `ipywidgets`
+
+### 3. [Invisibility Cloak](https://github.com/AdhamEl-Anany/Invisiblility-Cloak-Project)
+Real-time **computer vision** effect with OpenCV: color masking (red / blue / green cloak) and background replacement from a live camera feed.
+
+### 4. [Knight's Tour Solver](https://github.com/AdhamEl-Anany/Knight-s-tour)
+Classic AI search problem: a knight visits every square of an n×n board exactly once. Backtracking for exact solutions and a **Genetic Algorithm** for larger boards.
 
 ---
 
-## Full-Stack & Web Projects
+## Supporting Skills: Full-Stack & Web
 
 | Project | Description | Links |
 |---|---|---|
