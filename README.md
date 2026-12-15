@@ -2,7 +2,7 @@
 <h3 align="center">Machine Learning & NLP Engineer (in training) · CS Student · Educator</h3>
 
 <p align="center">
-  <a href="https://adham-hany-platform.vercel.app/en"><img src="https://img.shields.io/badge/Platform-adham--hany--platform-000000?style=for-the-badge&logo=vercel&logoColor=white" /></a>
+  <a href="https://adham-hany.com/en"><img src="https://img.shields.io/badge/Platform-adham--hany.com-000000?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
   <a href="https://www.youtube.com/@adhamhanyofficial"><img src="https://img.shields.io/badge/YouTube-Channel-FF0000?style=for-the-badge&logo=youtube&logoColor=white" /></a>
   <a href="https://www.linkedin.com/in/adham-hany-93878933a"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
 </p>
@@ -14,14 +14,50 @@
 - **Focus:** Machine Learning, NLP with Transformers, and AI Agents. I care about measured results: every model I ship is compared against a baseline on a held-out test set.
 - **Data, end to end:** cleaning, EDA, statistics and hypothesis testing, feature engineering, modeling, and evaluation.
 - **Deployment:** my full-stack background (FastAPI, Docker, React) is how I put models in front of real users, with live demos.
-- **Teaching:** I explain Computer Science **in Arabic** on my [learning platform](https://adham-hany-platform.vercel.app/ar) and [YouTube](https://www.youtube.com/@adhamhanyofficial): 280+ videos and 40+ courses and university lecture series (ML, AI, data analysis, databases, algorithms), with PDF notes.
+- **Teaching:** I explain Computer Science **in Arabic** on my [learning platform](https://adham-hany.com/ar) and [YouTube](https://www.youtube.com/@adhamhanyofficial): 280+ videos and 40+ courses and university lecture series (ML, AI, data analysis, databases, algorithms), with PDF notes.
 - B.Sc. Computer Science student at **Helwan National University**.
 
 ---
 
 ## Featured AI / ML Projects
 
-### 1. [Sarcasm Detection in News Headlines](https://github.com/AdhamEl-Anany/Sarcasm-Detection) · [Live demo](https://adhamel-anany.github.io/Sarcasm-Detection/)
+### 1. [Trip Duration Prediction (NYC Taxi ETA)](https://github.com/AdhamEl-Anany/trip-duration-prediction) · [Live demo](https://adhamel-anany.github.io/trip-duration-prediction/)
+Team regression project on **1.45M NYC taxi trips**: predict travel time from pickup/drop-off location, time, OSRM road routes and weather. 13 models trained on the same features and the same 289k-trip test set, then the best one served in a real-time web app that runs fully in the browser.
+
+| Model | RMSLE ↓ | R² (log) ↑ | MAE |
+|---|---|---|---|
+| Baseline (mean) | 0.729 | 0.000 | 443 s |
+| Linear Regression | 0.448 | 0.622 | 274 s |
+| Random Forest | 0.319 | 0.808 | 176 s |
+| XGBoost | 0.297 | 0.835 | 162 s |
+| **CatBoost** (final) | **0.285** | **0.847** | **154 s** |
+
+**Engineering decisions**
+- **One shared pipeline:** the same split, imputer, scaler and feature code for every model, so the comparison is fair.
+- **Log target:** trained on `log1p(duration)` so RMSE equals RMSLE and long trips don't dominate the loss.
+- **Tuned with GridSearchCV + early stopping**; CatBoost wins on all four metrics.
+- **Published the cleaned dataset on Kaggle** (1.45M rows × 42 columns) so the team trains from one source.
+
+`pandas` `scikit-learn` `XGBoost` `LightGBM` `CatBoost` `GridSearchCV`
+
+### 2. [Barça Data Project: xG and a G+A Prediction Model](https://github.com/AdhamEl-Anany/barcelona-squad-analysis) · [Live dashboards](https://adhamel-anany.github.io/barcelona-squad-analysis/)
+Started as a squad comparison for FC Barcelona and grew into a pipeline over **7 European leagues** and **132 clubs**, with shot-level expected goals (xG) and a model that predicts a player's **next-season goals + assists per 90**.
+
+| Model (5-fold CV) | MAE | R² |
+|---|---|---|
+| Baseline: repeat last season | 0.118 | 0.42 |
+| Baseline: last season's npxG + xA | 0.105 | 0.53 |
+| **Ridge regression** (final) | **0.096** | **0.63** |
+
+**Results**
+- **19% lower error** than assuming a player repeats last season; shot volume is the strongest predictor.
+- **Calibrated:** the 80% prediction intervals contain 80% of actual outcomes.
+- **Back-tested scouting score:** the top 40 "undervalued" players improved next season (+0.11 G+A/90, 29 of 40 improved), while the top 40 by current G+A fell (−0.23).
+- Linked Understat and FBref players with **99.7% match rate**; 6 interactive dashboards.
+
+`pandas` `scikit-learn` `SciPy` `Matplotlib` `Seaborn`
+
+### 3. [Sarcasm Detection in News Headlines](https://github.com/AdhamEl-Anany/Sarcasm-Detection) · [Live demo](https://adhamel-anany.github.io/Sarcasm-Detection/)
 Binary text classification on 28.5k news headlines (The Onion vs HuffPost). Fine-tuned and benchmarked 6 transformers against a classical baseline, then served the models through an API and a real-time web app.
 
 | Model | Test F1 | Size | CPU latency |
@@ -39,7 +75,7 @@ Binary text classification on 28.5k news headlines (The Onion vs HuffPost). Fine
 
 `PyTorch` `Hugging Face Transformers` `scikit-learn` `FastAPI` `Docker`
 
-### 2. [Employee Turnover Analysis](https://github.com/AdhamEl-Anany/Employee-Turnover-Analysis) · [Open in Colab](https://colab.research.google.com/github/AdhamEl-Anany/Employee-Turnover-Analysis/blob/main/notebooks/Employee_Turnover_Analysis.ipynb)
+### 4. [Employee Turnover Analysis](https://github.com/AdhamEl-Anany/Employee-Turnover-Analysis) · [Open in Colab](https://colab.research.google.com/github/AdhamEl-Anany/Employee-Turnover-Analysis/blob/main/notebooks/Employee_Turnover_Analysis.ipynb)
 Team project on the IBM HR Attrition dataset (1,470 employees, 16.1% left): find what makes employees leave and turn it into recommendations and an attrition-risk tool.
 
 **Results**
@@ -55,10 +91,10 @@ Team project on the IBM HR Attrition dataset (1,470 employees, 16.1% left): find
 
 `pandas` `SciPy` `scikit-learn` `Seaborn` `ipywidgets`
 
-### 3. [Invisibility Cloak](https://github.com/AdhamEl-Anany/Invisiblility-Cloak-Project)
+### 5. [Invisibility Cloak](https://github.com/AdhamEl-Anany/Invisiblility-Cloak-Project)
 Real-time **computer vision** effect with OpenCV: color masking (red / blue / green cloak) and background replacement from a live camera feed.
 
-### 4. [Knight's Tour Solver](https://github.com/AdhamEl-Anany/Knight-s-tour)
+### 6. [Knight's Tour Solver](https://github.com/AdhamEl-Anany/Knight-s-tour)
 Classic AI search problem: a knight visits every square of an n×n board exactly once. Backtracking for exact solutions and a **Genetic Algorithm** for larger boards.
 
 ---
@@ -96,6 +132,8 @@ Classic AI search problem: a knight visits every square of an n×n board exactly
   <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" />
   <img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black" />
   <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" />
+  <img src="https://img.shields.io/badge/XGBoost-189FDD?style=flat-square&logoColor=white" />
+  <img src="https://img.shields.io/badge/CatBoost-FFCC00?style=flat-square&logoColor=black" />
   <img src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white" />
   <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" />
   <img src="https://img.shields.io/badge/SciPy-8CAAE6?style=flat-square&logo=scipy&logoColor=white" />
@@ -115,7 +153,8 @@ Classic AI search problem: a knight visits every square of an n×n board exactly
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" />
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" />
   <img src="https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black" />
-  <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" />
+  <img src="https://img.shields.io/badge/Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white" />
+  <img src="https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white" />
 </p>
 
 **Languages, Databases & Tools**
@@ -151,5 +190,5 @@ Classic AI search problem: a knight visits every square of an n×n board exactly
 ---
 
 <p align="center">
-  Reach me on <a href="https://www.linkedin.com/in/adham-hany-93878933a">LinkedIn</a> · Learn with me on <a href="https://adham-hany-platform.vercel.app/ar">my platform</a>
+  Reach me on <a href="https://www.linkedin.com/in/adham-hany-93878933a">LinkedIn</a> · Learn with me on <a href="https://adham-hany.com/ar">my platform</a>
 </p>
